@@ -1,24 +1,9 @@
-import { v4 as uuidv4 } from "uuid";
-export default function AssignmentsDao(db) {
-  const findAssignmentsForCourse = (courseId) =>
-    db.assignments.filter((assignment) => assignment.course === courseId);
-  const createAssignment = (assignment) => {
-    const created = { ...assignment, _id: uuidv4() };
-    db.assignments = [...db.assignments, created];
-    return created;
-  };
-  const updateAssignment = (assignmentId, updates) => {
-    const assignment = db.assignments.find((item) => item._id === assignmentId);
-    Object.assign(assignment, updates);
-    return assignment;
-  };
-  const deleteAssignment = (assignmentId) => {
-    db.assignments = db.assignments.filter((item) => item._id !== assignmentId);
-  };
-  return {
-    findAssignmentsForCourse,
-    createAssignment,
-    updateAssignment,
-    deleteAssignment,
-  };
+import model from "./model";
+import {randomUUID} from "node:crypto";
+export default function AssignmentsDao() {
+ const findAssignmentsForCourse = (courseId) => model.find({course: courseId}).lean();
+ const createAssignment = (data) => model.create({...data, _id: randomUUID()});
+ const updateAssignment = (id, {_id, ...updates}) => model.findByIdAndUpdate(id, {$set: updates}, {returnDocument: "after", runValidators: true}).lean();
+ const deleteAssignment = (id) => model.deleteOne({_id: id});
+ return {findAssignmentsForCourse, createAssignment, updateAssignment, deleteAssignment};
 }

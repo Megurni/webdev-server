@@ -1,23 +1,9 @@
-import { v4 as uuidv4 } from "uuid";
-export default function ModulesDao(db) {
-  function findModulesForCourse(courseId) {
-    const { modules } = db;
-    return modules.filter((module) => module.course === courseId);
-  }
-function createModule(module) {
-  const newModule = { ...module, _id: uuidv4() };
-  db.modules = [...db.modules, newModule];
-  return newModule;
-}
-function deleteModule(moduleId) {
-  const { modules } = db;
-  db.modules = modules.filter((module) => module._id !== moduleId);
-}
-function updateModule(moduleId, moduleUpdates) {
-  const { modules } = db;
-  const module = modules.find((module) => module._id === moduleId);
-  Object.assign(module, moduleUpdates);
-  return module;
-}
-  return { findModulesForCourse, createModule, deleteModule, updateModule };
+import model from "./model";
+import {randomUUID} from "node:crypto";
+export default function ModulesDao() {
+ const findModulesForCourse = (courseId) => model.find({course: courseId}).lean();
+ const createModule = (data) => model.create({...data, _id: randomUUID()});
+ const updateModule = (id, {_id, ...updates}) => model.findByIdAndUpdate(id, {$set: updates}, {returnDocument: "after", runValidators: true}).lean();
+ const deleteModule = (id) => model.deleteOne({_id: id});
+ return {findModulesForCourse, createModule, updateModule, deleteModule};
 }

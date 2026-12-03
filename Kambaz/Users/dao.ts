@@ -1,12 +1,20 @@
-import { v4 as uuidv4 } from "uuid";
-export default function UsersDao(db) {
-  const findUserByCredentials = (username, password) => db.users.find((u) => u.username === username && u.password === password);
-  const findUserByUsername = (username) => db.users.find((u) => u.username === username);
-  const findUserById = (userId) => db.users.find((u) => u._id === userId);
-  const createUser = (user) => {
-    const newUser = { ...user, _id: uuidv4() };
-    db.users = [...db.users, newUser]; return newUser;
+import model from "./model";
+import {randomUUID} from "node:crypto";
+export default function UsersDao() {
+  const findAllUsers = (role?: string, name?: string) => {
+    const query: Record<string, unknown> = {};
+    if (role) query.role = role;
+    if (name) {
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      query.$or = [{firstName: {$regex: escaped, $options: "i"}}, {lastName: {$regex: escaped, $options: "i"}}];
+    }
+    return model.find(query).lean();
   };
-  const updateUser = (userId, user) => { db.users = db.users.map((u) => u._id === userId ? user : u); };
-  return { findUserByCredentials, findUserByUsername, findUserById, createUser, updateUser };
+  const findUserById = (id) => model.findById(id).lean();
+  const findUserByUsername = (username) => model.findOne({username}).lean();
+  const findUserByCredentials = (username, password) => model.findOne({username, password}).lean();
+  const createUser = (user) => model.create({...user, _id: randomUUID()});
+  const updateUser = (id, {_id, ...updates}) => model.findByIdAndUpdate(id, {$set: updates}, {returnDocument: "after", runValidators: true}).lean();
+  const deleteUser = (id) => model.deleteOne({_id: id});
+  return {findAllUsers, findUserById, findUserByUsername, findUserByCredentials, createUser, updateUser, deleteUser};
 }
