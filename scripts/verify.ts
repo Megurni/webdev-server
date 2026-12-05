@@ -41,7 +41,7 @@ try {
  const module = await request(`/api/courses/${course._id}/modules`, "POST", {name: "verify-module"});
  await request(`/api/modules/${module._id}`, "PUT", {name: "verify-module-updated"});
  assert.ok(!(await request(`/api/courses/${courses[0]._id}/modules`)).some(m => m._id === module._id));
- const assignment = await request(`/api/courses/${course._id}/assignments`, "POST", {title: "verify-assignment", points: 100});
+ const assignment = await request(`/api/courses/${course._id}/assignments`, "POST", {title: "verify-assignment", points: 100, group: "QUIZZES", displayGradeAs: "Percentage", submissionType: "Online", entryOptions: ["wd-text-entry"], assignTo: "Everyone", notes: "Verification draft"});
  await request(`/api/assignments/${assignment._id}`, "PUT", {title: "verify-assignment-updated"});
  const todo = await request("/lab6/todos", "POST", {title: "Linhao Jin verification", completed: false});
  await request(`/lab6/todos/${todo._id}`, "PUT", {title: "Updated todo", completed: true});
@@ -55,6 +55,13 @@ try {
  assert.equal((await request("/api/courses")).find(c => c._id === course._id).name, "verify-course-updated");
  assert.equal((await request(`/api/courses/${course._id}/modules`))[0].name, "verify-module-updated");
  assert.equal((await request(`/api/courses/${course._id}/assignments`))[0].title, "verify-assignment-updated");
+ const savedAssignment = (await request(`/api/courses/${course._id}/assignments`))[0];
+ assert.equal(savedAssignment.group, "QUIZZES");
+ assert.equal(savedAssignment.displayGradeAs, "Percentage");
+ assert.equal(savedAssignment.submissionType, "Online");
+ assert.deepEqual(savedAssignment.entryOptions, ["wd-text-entry"]);
+ assert.equal(savedAssignment.assignTo, "Everyone");
+ assert.equal(savedAssignment.notes, "Verification draft");
  assert.ok((await request(`/api/courses/${courses[0]._id}/users`)).some(u => u._id === user._id));
  await request(`/api/users/${user._id}/courses/${courses[0]._id}`, "DELETE");
  assert.ok(!(await request(`/api/courses/${courses[0]._id}/users`)).some(u => u._id === user._id));
