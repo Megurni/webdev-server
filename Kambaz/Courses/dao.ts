@@ -1,9 +1,13 @@
 import model from "./model";
-import {randomUUID} from "node:crypto";
+import { v4 as uuidv4 } from "uuid";
 export default function CoursesDao() {
- const findAllCourses = () => model.find({}).lean();
- const createCourse = (data) => model.create({...data, _id: randomUUID()});
- const updateCourse = (id, {_id, ...updates}) => model.findByIdAndUpdate(id, {$set: updates}, {returnDocument: "after", runValidators: true}).lean();
- const deleteCourse = (id) => model.deleteOne({_id: id});
- return {findAllCourses, createCourse, updateCourse, deleteCourse};
+  const findAllCourses = () => model.find();
+  const findCourseById = (courseId: string) => model.findById(courseId);
+  const createCourse = (course) => model.create({ ...course, _id: uuidv4() });
+  const updateCourse = (courseId: string, course) => {
+    const { _id, __v, ...updates } = course;
+    return model.findByIdAndUpdate(courseId, { $set: updates }, { returnDocument: "after", runValidators: true });
+  };
+  const deleteCourse = (courseId: string) => model.deleteOne({ _id: courseId });
+  return { findAllCourses, findCourseById, createCourse, updateCourse, deleteCourse };
 }

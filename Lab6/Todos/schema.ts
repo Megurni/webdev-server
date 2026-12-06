@@ -1,2 +1,5 @@
 import mongoose from "mongoose";
-export default new mongoose.Schema({_id: String, title: {type: String, required: true}, completed: {type: Boolean, default: false}}, {collection: "todos", versionKey: false});
+const schema = new mongoose.Schema({
+  _id: String, title: { type: String, required: true }, completed: { type: Boolean, default: false },
+}, { collection: "todos" });
+export default schema;
