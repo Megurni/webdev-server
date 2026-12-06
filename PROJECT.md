@@ -1,9 +1,5 @@
 # Kambaz Quizzes API
 
-Linhao Jin · CS4550 Section 01 · Fall 2026
-
-Requirements: https://kambaz.dev/2026/fall/webdev/project/quizzes
-
 ## Run
 
 `npm ci`, then `npm start` (or `npm run dev`). Configure:

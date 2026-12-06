@@ -1,6 +1,4 @@
-# Kambaz Quizzes API — CS4550 Final Project
-
-Linhao Jin · Section 01 · Fall 2026
+# Kambaz Quizzes API
 
 Node.js / Express / Mongoose backend for Kambaz Quizzes. See [setup, API and verification](PROJECT.md).
 
