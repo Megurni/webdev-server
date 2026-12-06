@@ -6,5 +6,5 @@ const schema = new mongoose.Schema({
   firstName: String, lastName: String, email: String, dob: Date,
   role: { type: String, enum: ["STUDENT", "FACULTY", "ADMIN", "USER", "TA"], default: "USER" },
   loginId: String, section: String, lastActivity: Date, totalActivity: String,
-}, { collection: "users" });
+}, { collection: "project_users" });
 export default schema;

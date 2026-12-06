@@ -13,6 +13,7 @@ import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 import QuizRoutes from "./Kambaz/Quizzes/routes";
+import { authorization } from "./Kambaz/authorization";
 const connectionString = process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
 const production = process.env.SERVER_ENV === "production";
 if (production && !process.env.SESSION_SECRET) throw new Error("SESSION_SECRET is required in production");
@@ -22,7 +23,7 @@ if (production) app.set("trust proxy", 1);
 app.use(cors({ credentials: true, origin: process.env.CLIENT_URL || "http://localhost:3000" }));
 const sessionOptions: SessionOptions = {
   secret: process.env.SESSION_SECRET || "kambaz", resave: false, saveUninitialized: false,
-  store: MongoStore.create({ mongoUrl: connectionString, collectionName: "sessions" }),
+  store: MongoStore.create({ mongoUrl: connectionString, collectionName: "project_sessions" }),
 };
 if (production) {
   sessionOptions.proxy = true;
@@ -33,6 +34,7 @@ app.use(express.json());
 Hello(app);
 Lab5(app);
 Lab6(app);
+app.use("/api", authorization);
 UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);

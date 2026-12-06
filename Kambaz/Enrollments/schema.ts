@@ -5,6 +5,6 @@ const schema = new mongoose.Schema({
   user: { type: String, ref: "UserModel" },
   grade: Number, letterGrade: String, enrollmentDate: Date,
   status: { type: String, enum: ["ENROLLED", "DROPPED", "COMPLETED"], default: "ENROLLED" },
-}, { collection: "enrollments" });
+}, { collection: "project_enrollments" });
 schema.index({ user: 1, course: 1 }, { unique: true });
 export default schema;

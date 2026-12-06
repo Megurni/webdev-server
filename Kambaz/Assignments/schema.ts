@@ -4,5 +4,5 @@ const schema = new mongoose.Schema({
   dueDate: String, availableFrom: String, availableUntil: String,
   group: String, displayGradeAs: String, submissionType: String,
   entryOptions: [String], assignTo: String,
-}, { collection: "assignments" });
+}, { collection: "project_assignments" });
 export default schema;

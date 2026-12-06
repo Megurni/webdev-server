@@ -8,7 +8,7 @@
     "dev": "nodemon --exec tsx index.ts",
     "start": "tsx index.ts",
     "typecheck": "tsc --noEmit",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify-quizzes.ts"
   },
   "dependencies": {
     "connect-mongo": "^6.0.0",

@@ -1,7 +1,9 @@
 import mongoose from "mongoose";
+import { questionSchema } from "./questions";
 
 const schema = new mongoose.Schema({
   _id: String,
+  questions: { type: [questionSchema], default: [] },
   course: { type: String, required: true, index: true },
   title: { type: String, required: true, trim: true, default: "Unnamed Quiz" },
   description: { type: String, default: "" },
@@ -21,6 +23,6 @@ const schema = new mongoose.Schema({
   dueDate: { type: String, default: "" },
   availableDate: { type: String, default: "" },
   untilDate: { type: String, default: "" },
-}, { collection: "quizzes", timestamps: true });
+}, { collection: "project_quizzes", timestamps: true });
 
 export default schema;

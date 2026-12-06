@@ -15,7 +15,9 @@ export default function UserRoutes(app) {
   });
   app.post("/api/users/signup", async (req, res) => {
     if (await dao.findUserByUsername(req.body.username)) return res.status(400).json({ message: "Username already taken" });
-    const user = publicUser(await dao.createUser(req.body));
+    if (!["STUDENT", "FACULTY"].includes(req.body.role ?? "STUDENT")) return res.status(400).json({ message: "Choose Student or Faculty." });
+    if (!req.body.username?.trim() || !req.body.password) return res.status(400).json({ message: "Username and password are required." });
+    const user = publicUser(await dao.createUser({ username: req.body.username.trim(), password: req.body.password, firstName: req.body.firstName, lastName: req.body.lastName, role: req.body.role ?? "STUDENT" }));
     req.session.currentUser = user;
     res.json(user);
   });

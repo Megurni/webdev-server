@@ -1,7 +1,7 @@
 import { v4 as uuid } from "uuid";
 import model from "./model";
 
-export const quizFields = ["title", "description", "published", "quizType", "assignmentGroup", "shuffleAnswers", "timeLimit", "multipleAttempts", "attemptsAllowed", "showCorrectAnswers", "correctAnswersAt", "accessCode", "oneQuestionAtATime", "webcamRequired", "lockQuestionsAfterAnswering", "dueDate", "availableDate", "untilDate"];
+export const quizFields = ["questions", "title", "description", "published", "quizType", "assignmentGroup", "shuffleAnswers", "timeLimit", "multipleAttempts", "attemptsAllowed", "showCorrectAnswers", "correctAnswersAt", "accessCode", "oneQuestionAtATime", "webcamRequired", "lockQuestionsAfterAnswering", "dueDate", "availableDate", "untilDate"];
 export const editableFields = (data) => Object.fromEntries(quizFields.filter(key => data[key] !== undefined).map(key => [key, data[key]]));
 export const findQuizzesForCourse = (course: string) => model.find({ course }).sort({ createdAt: 1 });
 export const findQuiz = (course: string, _id: string) => model.findOne({ course, _id });
