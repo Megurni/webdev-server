@@ -12,6 +12,7 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
 const connectionString = process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
 const production = process.env.SERVER_ENV === "production";
 if (production && !process.env.SESSION_SECRET) throw new Error("SESSION_SECRET is required in production");
@@ -37,6 +38,7 @@ CourseRoutes(app);
 ModuleRoutes(app);
 AssignmentRoutes(app);
 EnrollmentRoutes(app);
+QuizRoutes(app);
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   if (error.code === 11000) return res.status(400).json({ message: "Duplicate value already exists" });
