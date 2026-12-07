@@ -37,4 +37,4 @@ Users store salted scrypt password hashes. Courses reference the creator; enroll
 
 Verification starts the API on port 4107, uses a unique local MongoDB database, and removes it on completion. Covers all question types, default settings, CRUD, validation, role/membership/ownership, publication and answer privacy, password hashing, course isolation, preview, server grading, process restart recovery, locks, expiration, limits and separate students. Do not point tests at Atlas.
 
-The frontend repository contains `PROJECT.md` and `/project-guide` with the design diagram and full user guide. Deploy this branch to a separate service; retain the submitted HW6 service.
+Deploy this branch to a separate service; retain the submitted HW6 service.
